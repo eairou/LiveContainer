@@ -120,13 +120,28 @@ jobs:
           stamp="$(TZ=Asia/Shanghai date +%Y%m%d-%H%M)"
           mv "$scheme.ipa" "$scheme-$stamp-job$COPY.ipa"
           mv "$scheme+SideStore.ipa" "$scheme+SideStore-$stamp-job$COPY.ipa"
-          echo "artifact=$scheme-$stamp-job$COPY" >> "$GITHUB_ENV"
+          mv embedded_ss_version.txt "embedded_ss_version-job$COPY.txt"
           ls -l "$scheme"*.ipa
-      - name: Upload IPAs
+      # Each IPA uploads on its own, unzipped (archive:
+      # false makes the artifact name the file name), so
+      # both kinds show up separately in the run and can
+      # be downloaded one at a time.
+      - name: Upload LiveContainer IPA
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ env.artifact }}
-          path: |
-            ${{ env.scheme }}*.ipa
-            embedded_ss_version.txt
+          path: ${{ env.scheme }}-*.ipa
+          archive: false
+          if-no-files-found: error
+      - name: Upload LiveContainer+SideStore IPA
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ env.scheme }}+SideStore-*.ipa
+          archive: false
+          if-no-files-found: error
+      - name: Upload embedded SideStore version
+        uses: actions/upload-artifact@v7
+        with:
+          path: embedded_ss_version-job${{ inputs.copy }}.txt
+          archive: false
+          if-no-files-found: error
 
