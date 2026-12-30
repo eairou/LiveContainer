@@ -1992,7 +1992,8 @@ class AppInfoProvider {
             if hostingController.view.superview == nil {
                 keyWindow.addSubview(hostingController.view)
                 hostingController.view.frame = CGRect(
-                    x: screenBounds.width - currentDockWidth,
+                    //x: screenBounds.width - currentDockWidth,
+                    x:0,
                     y: (screenBounds.height - initialHeight) / 2,
                     width: currentDockWidth,
                     height: initialHeight
