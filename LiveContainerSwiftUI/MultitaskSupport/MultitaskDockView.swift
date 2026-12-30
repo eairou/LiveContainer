@@ -2631,7 +2631,7 @@ private final class LCSingleTaskHandleRootController: UIViewController {
 /// relaunch the escape button uses). The pull stays
 /// unwired (a pull has nothing to open) and there is no
 /// long press. Its spot follows the dock handle's memory
-/// rule: it starts at the right edge, centered, and a
+/// rule: it starts at the left edge, centered, and a
 /// dragged spot is kept for the rest of the run. It
 /// carries the dock manager's iOS 16 availability because
 /// placeHandle reads the manager's metrics — the same
@@ -2664,7 +2664,7 @@ final class LCSingleTaskHandleKeeper: NSObject {
     /// height plus a side, so a rotation re-plants it at
     /// the same relative height.
     private var centerYRatio: CGFloat = 0.5
-    private var isOnRightSide = true
+    private var isOnRightSide = false
     /// A multitask session is on stage: the handle stands
     /// down (hidden, or not yet attached) until it ends.
     private var isSuspended = false
